@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI Calculator</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff6ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;color:#1e3a8a}
+  .card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:26px;box-shadow:0 16px 44px rgba(30,58,138,.14)}
+  h1{margin:0 0 16px;font-size:22px}
+  label{display:block;font-size:13px;font-weight:600;color:#64748b;margin:14px 0 6px}
+  input{width:100%;padding:13px 14px;border:2px solid #dbeafe;border-radius:12px;font-size:16px;outline:none}
+  input:focus{border-color:#3b82f6}
+  button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+  button:hover{background:#1d4ed8}
+  .out{margin-top:18px;text-align:center;padding:16px;border-radius:14px;background:#f8fafc;display:none}
+  .out.show{display:block}
+  .bmi{font-size:40px;font-weight:700}
+  .cat{font-weight:600;margin-top:4px}
+  .hint{font-size:13px;color:#64748b;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>BMI Calculator</h1>
+  <label for="w">Weight (kg)</label>
+  <input id="w" type="number" min="1" step="0.1" placeholder="70">
+  <label for="h">Height (cm)</label>
+  <input id="h" type="number" min="1" step="0.1" placeholder="175">
+  <button id="btn">Calculate</button>
+  <div class="out" id="out">
+    <div class="bmi" id="bmi">0</div>
+    <div class="cat" id="cat"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+</div>
+<script>
+document.getElementById('btn').onclick = function(){
+  var w = parseFloat(document.getElementById('w').value);
+  var h = parseFloat(document.getElementById('h').value) / 100;
+  if(!w || !h || w <= 0 || h <= 0){ alert('Please enter valid weight and height.'); return; }
+  var bmi = w / (h * h);
+  var b = Math.round(bmi * 10) / 10;
+  var cat, color;
+  if(bmi < 18.5){ cat = 'Underweight'; color = '#3b82f6'; }
+  else if(bmi < 25){ cat = 'Normal weight'; color = '#10b981'; }
+  else if(bmi < 30){ cat = 'Overweight'; color = '#f59e0b'; }
+  else { cat = 'Obese'; color = '#ef4444'; }
+  document.getElementById('bmi').textContent = b.toFixed(1);
+  document.getElementById('bmi').style.color = color;
+  document.getElementById('cat').textContent = cat;
+  document.getElementById('cat').style.color = color;
+  document.getElementById('hint').textContent = 'Healthy BMI range: 18.5 - 24.9';
+  document.getElementById('out').classList.add('show');
+};
+</script>
+</body>
+</html>
